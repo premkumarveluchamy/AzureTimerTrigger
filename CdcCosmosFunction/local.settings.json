@@ -1,0 +1,43 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "PollInterval": "00:01:00",
+    "ServiceBusNamespace": "your-namespace.servicebus.windows.net",
+    "ServiceBusQueueName": "cdc-events",
+    "CosmosDbAccountEndpoint": "https://your-cosmos-account.documents.azure.com:443/",
+    "CosmosDbDatabaseName": "ControlDb",
+    "CosmosDbContainerName": "CdcCheckpoint"
+  },
+  "CdcSettings": {
+    "Databases": [
+      {
+        "Name": "SalesDb",
+        "ConnectionString": "Server=tcp:your-mi.public.xxxxx.database.windows.net,3342;Database=SalesDb;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;",
+        "UseManagedIdentity": true,
+        "CaptureItems": [
+          {
+            "CaptureInstance": "dbo_Orders",
+            "KeyColumn": "OrderId",
+            "ViewName": "dbo.vw_OrderDetails",
+            "ViewKeyColumn": "OrderId"
+          }
+        ]
+      },
+      {
+        "Name": "BillingDb",
+        "ConnectionString": "Server=tcp:your-mi.public.xxxxx.database.windows.net,3342;Database=BillingDb;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;",
+        "UseManagedIdentity": true,
+        "CaptureItems": [
+          {
+            "CaptureInstance": "dbo_Invoices",
+            "KeyColumn": "InvoiceId",
+            "ViewName": "dbo.vw_InvoiceDetails",
+            "ViewKeyColumn": "InvoiceId"
+          }
+        ]
+      }
+    ]
+  }
+}
